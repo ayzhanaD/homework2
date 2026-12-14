@@ -43,3 +43,7 @@ def test_category_add_product(first_category: Category) -> None:
         "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n"
         '55" QLED 4K, 123000.0 руб. Остаток: 7 шт.\n'
     )
+
+
+def test_category_str(first_category: Category) -> None:
+    assert str(first_category) == "Смартфоны, количество продуктов: 13 шт."

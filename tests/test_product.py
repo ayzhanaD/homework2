@@ -40,3 +40,11 @@ def test_price_setter_invalid(first_product: Product, capsys: pytest.CaptureFixt
     captured = capsys.readouterr()
     assert "Цена не должна быть нулевая или отрицательная" in captured.out
     assert first_product.price == 180000.0
+
+
+def test_product_str(first_product: Product) -> None:
+    assert str(first_product) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
+
+
+def test_product_add(first_product: Product, second_product: Product) -> None:
+    assert first_product + second_product == 2580000.0
