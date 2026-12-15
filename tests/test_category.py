@@ -1,5 +1,39 @@
+import pytest
+
 from src.category import Category
+from src.lawn_grass import LawnGrass
 from src.product import Product
+from src.smartphone import Smartphone
+
+
+@pytest.fixture
+def category_smartphones():
+    s1 = Smartphone("Samsung", "Desc", 100000.0, 2, 95.0, "S23", 256, "Black")
+    return Category("Смартфоны", "Описание", [s1])
+
+
+def test_category_str_and_products(category_smartphones):
+    assert str(category_smartphones) == "Смартфоны, количество продуктов: 2 шт."
+    assert "Samsung, 100000.0 руб. Остаток: 2 шт." in category_smartphones.products
+
+
+def test_add_valid_products(category_smartphones):
+    initial_count = Category.product_count
+    s2 = Smartphone("Iphone", "Desc", 120000.0, 3, 98.0, "15", 512, "White")
+    grass = LawnGrass("Трава", "Desc", 500.0, 10, "РФ", "7 дней", "Зеленый")
+
+    category_smartphones.add_product(s2)
+    category_smartphones.add_product(grass)
+
+    assert Category.product_count == initial_count + 2
+
+
+def test_add_invalid_product_raises_error(category_smartphones):
+    with pytest.raises(TypeError):
+        category_smartphones.add_product("Не продукт")
+
+    with pytest.raises(TypeError):
+        category_smartphones.add_product(123)
 
 
 def test_category_init(first_category: Category) -> None:
