@@ -1,4 +1,47 @@
-class Product:
+from abc import ABC, abstractmethod
+from typing import Any
+
+
+class BaseProduct(ABC):
+    """Абстрактный базовый класс для всех продуктов"""
+
+    @abstractmethod
+    def __init__(self,
+                 name: str = "",
+                 description: str = "",
+                 price: float = 0.0,
+                 quantity: int = 0
+                 ) -> None:
+        pass
+
+    @classmethod
+    @abstractmethod
+    def new_product(cls, product_data: dict[str, Any]) -> "BaseProduct":
+        """Создает и возвращает новый объект продукта из словаря"""
+        pass
+
+
+class LogMixin:
+    """Миксин для печати информации о созданном объекте в консоль"""
+
+    name: str
+    description: str
+    price: float
+    quantity: int
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        print(repr(self))
+        super().__init__(*args, **kwargs)
+
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}("
+            f"{self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r})"
+        )
+
+
+class Product(LogMixin, BaseProduct):
     """Класс для представления товара"""
 
     name: str
@@ -11,6 +54,7 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     def __str__(self):
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
