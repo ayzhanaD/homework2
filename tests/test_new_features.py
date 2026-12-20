@@ -92,3 +92,30 @@ def test_category_works_with_subclasses() -> None:
 
     assert "Iphone 15, 210000.0 руб. Остаток: 8 шт." in category.products
     assert "Газонная трава 2, 450.0 руб. Остаток: 15 шт." in category.products
+
+
+def test_product_zero_quantity_raises() -> None:
+    with pytest.raises(
+        ValueError,
+        match="Товар с нулевым количеством не может быть добавлен",
+    ):
+        Product("Бракованный товар", "Неверное количество", 1000.0, 0)
+
+
+def test_product_negative_quantity_raises() -> None:
+    with pytest.raises(ValueError):
+        Product("Бракованный товар", "Отрицательное количество", 1000.0, -3)
+
+
+def test_category_middle_price() -> None:
+    product1 = Product("Товар 1", "Описание 1", 100.0, 2)
+    product2 = Product("Товар 2", "Описание 2", 200.0, 5)
+    category = Category("Тест", "Описание", [product1, product2])
+
+    assert category.middle_price() == 150.0
+
+
+def test_category_middle_price_empty() -> None:
+    empty_category = Category("Пустая", "Без товаров", [])
+
+    assert empty_category.middle_price() == 0
